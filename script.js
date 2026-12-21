@@ -1,16 +1,13 @@
-console.log("好日子商城開張了");
+const isMember = false;
+let shippingFee; // undefined
+let subtotal = 450;
 
-// 點按鈕，換一句歡迎詞
-const welcome = document.querySelector("#welcome");
-const welcomeButton = document.querySelector("#welcome-btn");
+if (isMember || subtotal >= 300) {
+  shippingFee = 0;
+} else {
+  shippingFee = 60;
+}
 
-welcomeButton.addEventListener("click", function () {
-  welcome.textContent = "今天也歡迎你來逛逛。";
-});
+const total = subtotal + shippingFee;
 
-// 計算有機蘋果的小計
-const productName = "有機蘋果";
-const applePrice = 120;
-let quantity = 3;
-const subtotal = applePrice * quantity;
-console.log(`${productName}小計 ${subtotal} 元`);
+console.log(`運費 ${shippingFee} 元，總計 ${total} 元`);
