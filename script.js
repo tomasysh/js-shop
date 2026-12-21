@@ -1,16 +1,36 @@
+console.log("好日子商城開張了");
+
+// 點按鈕，換一句歡迎詞
+const welcome = document.querySelector("#welcome");
+const welcomeButton = document.querySelector("#welcome-btn");
+
+welcomeButton.addEventListener("click", function () {
+  welcome.textContent = "今天也歡迎你來逛逛。";
+});
+
+// 計算有機蘋果的小計
+const productName = "有機蘋果";
+const applePrice = 120;
+let quantity = 3;
+const subtotal = applePrice * quantity;
+console.log(`${productName}小計 ${subtotal} 元`);
+
+// 判斷運費：會員或滿 300 元免運
+const isMember = false;
+let shippingFee;
+if (isMember || subtotal >= 300) {
+  shippingFee = 0;
+} else {
+  shippingFee = 60;
+}
+const total = subtotal + shippingFee;
+console.log(`運費 ${shippingFee} 元，總計 ${total} 元`);
+
+// 三樣商品一起算
 const productNames = ["有機蘋果", "洗碗精", "綠茶"];
 const prices = [120, 85, 45];
-
-// let cartTotal = 0;
-// for (let i = 0; i < prices.length; i++) {
-//   console.log(`現在 Index 是: ${i}`);
-//   console.log(`現在價格是: ${prices[i]}`);
-//   cartTotal += prices[i];
-//   console.log(`現在 cartTotal 是: ${cartTotal}`);
-//   console.log("====================");
-// }
-
-// 印出每一項商品及價格
+let cartTotal = 0;
 for (let i = 0; i < prices.length; i++) {
-  console.log(`${productNames[i]} ${prices[i]} 元`);
+  cartTotal += prices[i];
 }
+console.log(`三樣商品合計 ${cartTotal} 元`);
