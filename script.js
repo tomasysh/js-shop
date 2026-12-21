@@ -1,13 +1,10 @@
-const isMember = false;
-let shippingFee; // undefined
-let subtotal = 450;
+const prices = [120, 85, 45];
 
-if (isMember || subtotal >= 300) {
-  shippingFee = 0;
-} else {
-  shippingFee = 60;
+let cartTotal = 0;
+for (let i = 0; i < prices.length; i++) {
+  console.log(`現在 Index 是: ${i}`);
+  console.log(`現在價格是: ${prices[i]}`);
+  cartTotal += prices[i];
+  console.log(`現在 cartTotal 是: ${cartTotal}`);
+  console.log("====================");
 }
-
-const total = subtotal + shippingFee;
-
-console.log(`運費 ${shippingFee} 元，總計 ${total} 元`);
