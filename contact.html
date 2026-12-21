@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>好日子網路商城｜聯絡我們</title>
+    <link rel="stylesheet" href="base.css">
+    <link rel="stylesheet" href="layout.css">
+    <link rel="stylesheet" href="components.css">
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html">好日子網路商城</a>
+      <h1>聯絡我們</h1>
+      <nav>
+        <ul>
+                    <li><a href="products.html">商品列表</a></li>
+          <li><a href="about.html">關於我們</a></li>
+          <li><a href="contact.html">聯絡我們</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <p>有問題想問我們，歡迎寫信或打電話。</p>
+      <form action="#">
+        <label for="name">姓名</label>
+        <input type="text" id="name" name="name"
+          placeholder="請輸入你的姓名" required>
+        <label for="email">電子郵件</label>
+        <input type="email" id="email" name="email"
+          placeholder="name@example.com" required>
+        <label for="phone">電話</label>
+        <input type="tel" id="phone" name="phone" placeholder="09xx-xxx-xxx">
+        <label for="message">想說的話</label>
+        <textarea id="message" name="message" rows="4"
+          placeholder="請寫下你想說的話"></textarea>
+        <button type="submit">送出</button>
+      </form>
+      <section>
+        <h2>我們在哪裡</h2>
+        <iframe
+          src="https://maps.google.com/maps?q=大安區和平東路100號&amp;output=embed"
+          width="600" height="450">
+          你的瀏覽器不支援嵌入地圖。
+        </iframe>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-cols">
+        <div><p class="footer-brand">好日子網路商城</p><p>把溫柔的好物，帶進每一天的日常。</p></div>
+        <div><p class="footer-head">快速連結</p><p><a href="index.html">首頁</a>／<a href="products.html">商品列表</a></p></div>
+        <div><p class="footer-head">聯絡我們</p><p><a href="contact.html">聯絡表單</a></p></div>
+      </div>
+      <p class="copyright">© 2026 好日子網路商城</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+/* base.css — 全站基礎（C03 字體顏色、C04 盒模型） */
+* { box-sizing: border-box; } /* C04：寬度含內距邊框 */
+body {
+  margin: 0; background: #faf7f2; color: #222;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  font-size: 16px; line-height: 1.7; /* C03 */
+}
+h1 { font-size: 32px; letter-spacing: .05em; color: #1f5130; margin: 0; }
+h2 { font-size: 22px; color: #1f5130; margin-top: 0; }
+a { color: #1f5130; text-decoration: none; transition: color .25s; } /* C09 */
+a:hover { color: #e67e22; }
+img { max-width: 100%; border-radius: 12px; }

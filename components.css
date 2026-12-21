@@ -1,0 +1,46 @@
+/* components.css — 元件（C04 盒模型、C05 flex、C09 互動） */
+.home-card, .product-card {
+  background: #fff; border: 1px solid #ece5d8; border-radius: 12px;
+  padding: 20px; box-shadow: 0 2px 10px rgba(31,81,48,.06);
+  transition: transform .25s, box-shadow .25s; /* C09 */
+}
+.home-card:hover, .product-card:hover {
+  transform: translateY(-4px); box-shadow: 0 12px 26px rgba(31,81,48,.14);
+}
+.product-list { display: flex; flex-wrap: wrap; gap: 20px; } /* C05 卡片牆 */
+.product-card { flex: 1 1 300px; }
+.price { color: #e67e22; font-size: 20px; font-weight: 700; }
+button, input[type="submit"] {
+  background: #1f5130; color: #fff; border: none; border-radius: 999px;
+  padding: 12px 28px; font-size: 16px; cursor: pointer;
+  transition: background .25s, transform .25s;
+}
+button:hover, input[type="submit"]:hover { background: #173d24; transform: translateY(-2px); }
+label { display: block; margin: 18px 0 6px; font-weight: 700; }
+label:has(> input[type="radio"]), label:has(> input[type="checkbox"]) {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin: 6px 24px 6px 0; font-weight: 400; cursor: pointer;
+}
+input:not([type="radio"]):not([type="checkbox"]), select, textarea {
+  width: 100%; padding: 12px; margin-top: 0;
+  border: 1px solid #d8d0bf; border-radius: 8px; font-size: 16px;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none; border-color: #1f5130; box-shadow: 0 0 0 3px rgba(31,81,48,.15);
+}
+table { width: 100%; border-collapse: collapse; }
+th, td { border-bottom: 1px solid #ece5d8; padding: 10px 12px; text-align: left; }
+th { color: #1f5130; }
+.back-to-top {
+  position: fixed; right: 22px; bottom: 22px; /* C07 fixed */
+  background: #1f5130; color: #fff; border-radius: 999px; padding: 10px 18px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.2);
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none; transition: none; } } /* C09 */
+
+/* 商品卡圖區色塊感：標題前色條（C04 盒模型、C07 定位） */
+.product-card h2, .home-card h2 {
+  border-left: 5px solid #e67e22; padding-left: 12px;
+}
+
+form button[type="submit"] { margin-top: 24px; }

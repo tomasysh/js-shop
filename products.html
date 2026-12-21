@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>好日子網路商城｜商品列表</title>
+    <link rel="stylesheet" href="base.css">
+    <link rel="stylesheet" href="layout.css">
+    <link rel="stylesheet" href="components.css">
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html">好日子網路商城</a>
+      <h1>商品列表</h1>
+      <nav>
+        <ul>
+                    <li><a href="products.html">商品列表</a></li>
+          <li><a href="about.html">關於我們</a></li>
+          <li><a href="contact.html">聯絡我們</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <p>這裡會列出店裡所有的商品。</p>
+      <table>
+        <thead>
+          <tr>
+            <th>商品</th>
+            <th>價格</th>
+            <th>庫存</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>有機蘋果</td>
+            <td>120 元</td>
+            <td>30</td>
+          </tr>
+          <tr>
+            <td>洗碗精</td>
+            <td>85 元</td>
+            <td>50</td>
+          </tr>
+          <tr>
+            <td>綠茶</td>
+            <td>45 元</td>
+            <td>100</td>
+          </tr>
+        </tbody>
+      </table>
+      <form action="#">
+        <label for="product">商品</label>
+        <select id="product" name="product">
+          <option value="有機蘋果">有機蘋果</option>
+          <option value="洗碗精">洗碗精</option>
+          <option value="綠茶">綠茶</option>
+        </select>
+        <label for="quantity">數量</label>
+        <input type="number" id="quantity" name="quantity" min="1" value="1">
+        <p>取貨方式</p>
+        <label><input type="radio" name="pickup" value="自取"
+          checked>自取</label>
+        <label><input type="radio" name="pickup" value="宅配">宅配</label>
+        <label><input type="checkbox" name="bag" value="yes">需要紙袋</label>
+        <label for="order-name">姓名</label>
+        <input type="text" id="order-name" name="name"
+          placeholder="請輸入你的姓名" required>
+        <button type="submit">送出訂單</button>
+      </form>
+    </main>
+    <footer>
+      <div class="footer-cols">
+        <div><p class="footer-brand">好日子網路商城</p><p>把溫柔的好物，帶進每一天的日常。</p></div>
+        <div><p class="footer-head">快速連結</p><p><a href="index.html">首頁</a>／<a href="products.html">商品列表</a></p></div>
+        <div><p class="footer-head">聯絡我們</p><p><a href="contact.html">聯絡表單</a></p></div>
+      </div>
+      <p class="copyright">© 2026 好日子網路商城</p>
+    </footer>
+  </body>
+</html>

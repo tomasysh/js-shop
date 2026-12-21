@@ -1,0 +1,67 @@
+/* layout.css — 版面骨架（C05 flex、C06 grid、C07 定位、C08 RWD） */
+header { /* C07 sticky 頁首 */
+  position: sticky; top: 0; z-index: 10; background: #fff;
+  border-bottom: 1px solid #e8e2d6; padding: 16px 24px;
+  display: flex; align-items: center; justify-content: space-between; /* C05 */
+  flex-wrap: wrap; gap: 12px;
+}
+nav ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; }
+nav a { font-weight: 700; color: #222; }
+.cart { position: relative; } /* C07 徽章定位基準 */
+.badge {
+  position: absolute; top: -10px; right: -18px;
+  background: #c0392b; color: #fff; border-radius: 999px;
+  padding: 0 7px; font-size: 13px; font-weight: 700;
+}
+main { max-width: 1100px; margin: 0 auto; padding: 48px 24px; }
+.home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; } /* C06 */
+.hero-img, .hero-text { grid-column: 1 / -1; } /* C06 跨欄 */
+.hero-img { width: 100%; height: 340px; object-fit: cover; }
+.hero-text { font-size: 20px; text-align: center; color: #1f5130; }
+@keyframes fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } } /* C09 */
+.home-card, .product-card { animation: fade-up .6s ease both; }
+footer { background: #1f5130; color: #fff; padding: 40px 24px; text-align: center; }
+footer a { color: #fff; }
+@media (max-width: 900px) { .home-grid { grid-template-columns: 1fr; } } /* C08 平板 */
+@media (max-width: 600px) { /* C08 手機 */
+  header { justify-content: center; text-align: center; }
+  h1 { font-size: 26px; } .hero-img { height: 210px; }
+  main { padding: 32px 16px; }
+}
+
+/* Hero 主標：大字襯線置中（C03 字體、C09 淡入） */
+.hero-text {
+  font-family: "Noto Serif TC", serif;
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 700; letter-spacing: .05em;
+  color: #1f4d3a; margin: 8px 0 0;
+  animation: fade-up .8s ease both;
+}
+
+/* Hero 區（新增 class：hero-title/hero-sub/hero-btn，C05 flex 置中、C09 hover） */
+.hero-title { font-family: "Noto Serif TC", serif; font-size: clamp(28px,4vw,40px); font-weight: 700; letter-spacing: .05em; color: #1f4d3a; margin: 0 0 10px; }
+.hero-sub { color: #666; margin: 0 0 22px; }
+.hero-btn { display: inline-block; background: #e67e22; color: #fff; font-weight: 700; border-radius: 999px; padding: 12px 32px; transition: background .25s, transform .25s; }
+.hero-btn:hover { background: #cf6a15; color: #fff; transform: translateY(-2px); }
+/* 特色三欄（新增 class：features/feature，C06 grid、C08 斷點收欄） */
+.features { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.feature { background: #fff; border: 1px solid #ece5d8; border-radius: 12px; padding: 22px; text-align: center; }
+.feature p { color: #666; margin: 0; }
+@media (max-width: 900px) { .features { grid-template-columns: 1fr; } }
+/* 頁尾三欄（新增 class：footer-cols/footer-brand/footer-head/copyright，C06 grid） */
+.footer-cols { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; text-align: left; }
+.footer-brand { font-family: "Noto Serif TC", serif; font-size: 20px; font-weight: 700; margin-top: 0; }
+.footer-head { font-weight: 700; margin-top: 0; }
+.copyright { color: #b9cec2; margin: 32px 0 0; }
+@media (max-width: 600px) { .footer-cols { grid-template-columns: 1fr; } }
+
+/* 手機導覽列修正：不拆字、可換行置中；表格可橫捲 */
+nav a { white-space: nowrap; }
+@media (max-width: 600px) {
+  header { flex-wrap: wrap; gap: 8px 16px; }
+  nav ul { flex-wrap: wrap; justify-content: center; gap: 8px 18px; }
+  nav a { font-size: 15px; }
+  table { display: block; overflow-x: auto; }
+}
+.brand { font-family: "Noto Serif TC", serif; font-size: 20px; font-weight: 700; color: #1f4d3a; white-space: nowrap; }
+header h1 a { color: inherit; }
