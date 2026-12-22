@@ -45,14 +45,16 @@ notice.textContent = `本週${prices.length}樣商品合計 ${cartTotal} 元`;
 
 document.querySelector("main").appendChild(notice);
 
-let points = 0;
+const TO_ADD_POINTS = 2;
 const $pointBadge = document.querySelector("#point-badge");
 const $pointButton = document.querySelector("#point-btn");
-const TO_ADD_POINTS = 2;
+let points = 0;
 
-function addPoints() {
-  points += TO_ADD_POINTS;
+function addPoints(n) {
+  points += n;
   $pointBadge.textContent = points;
 }
 
-$pointButton.addEventListener("click", addPoints);
+$pointButton.addEventListener("click", () => {
+  addPoints(TO_ADD_POINTS);
+});
